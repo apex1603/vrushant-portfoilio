@@ -1,0 +1,11 @@
+{
+  "name": "vrushant-portfolio",
+  "version": "1.0.0",
+  "description": "MERN stack video editing portfolio for Vrushant Sheldiya",
+  "scripts": {
+    "server": "cd server && npm run dev",
+    "client": "cd client && npm start",
+    "install:all": "cd server && npm install && cd ../client && npm install"
+  },
+  "private": true
+}

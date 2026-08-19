@@ -1,0 +1,106 @@
+.skills-page__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ── Skill card ─────────────────────────────────────────────────────────────── */
+.skill-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 2rem 1.25rem 1.75rem;
+  text-align: center;
+  cursor: default;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hover glow uses the per-skill --skill-color variable */
+.skill-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, var(--skill-color, var(--accent)), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.skill-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--skill-color, var(--accent));
+  box-shadow: 0 12px 40px color-mix(in srgb, var(--skill-color, var(--accent)) 25%, transparent);
+}
+.skill-card:hover::before { opacity: 0.08; }
+
+/* ── Logo wrapper ─────────────────────────────────────────────────────────── */
+.skill-card__icon-wrap {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  background: var(--bg-secondary);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  transition: border-color 0.28s ease, box-shadow 0.28s ease;
+}
+.skill-card:hover .skill-card__icon-wrap {
+  border-color: var(--skill-color, var(--accent));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--skill-color, var(--accent)) 20%, transparent);
+}
+
+/* ── Logo image (URL or base64 SVG data URI) ─────────────────────────────── */
+.skill-card__logo-img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+/* ── Inline SVG fallback ─────────────────────────────────────────────────── */
+.skill-card__logo-svg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+}
+.skill-card__logo-svg svg {
+  width: 72px;
+  height: 72px;
+  border-radius: 12px;
+}
+
+/* ── Emoji fallback ──────────────────────────────────────────────────────── */
+.skill-card__emoji {
+  font-size: 2.6rem;
+  line-height: 1;
+}
+
+/* ── Name ─────────────────────────────────────────────────────────────────── */
+.skill-card__name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  /* already uppercase from JS, but enforce in CSS too */
+  text-transform: uppercase;
+}
+
+.skills-page__empty {
+  color: var(--text-secondary);
+  text-align: center;
+  padding: 3rem 0;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .skills-page__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
