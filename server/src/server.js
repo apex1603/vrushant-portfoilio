@@ -13,11 +13,34 @@ const profileRoutes = require('./routes/profile');
 
 const app = express();
 
-// ── Middleware ────────────────────────────────────────────────────────────────
-app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:3000',
+// ── CORS ─────────────────────────────────────────────────────────────────────
+// Allowed origins: local dev + Vercel production frontend.
+// Add more origins to this array if you deploy elsewhere.
+const ALLOWED_ORIGINS = [
+  'http://localhost:3000',
+  'https://vrushant-portfoilio.vercel.app',
+];
+
+const corsOptions = {
+  origin: (incomingOrigin, callback) => {
+    // Allow server-to-server requests (no Origin header) and listed origins
+    if (!incomingOrigin || ALLOWED_ORIGINS.includes(incomingOrigin)) {
+      callback(null, true);
+    } else {
+      callback(new Error(`CORS: origin '${incomingOrigin}' not allowed`));
+    }
+  },
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
   credentials: true,
-}));
+  optionsSuccessStatus: 200, // some browsers (IE11) choke on 204
+};
+
+// Handle preflight OPTIONS requests for every route
+app.options('*', cors(corsOptions));
+
+// Apply CORS to all routes
+app.use(cors(corsOptions));
 
 // Body parsers — increase limit for base64 thumbnails
 app.use(express.json({ limit: '10mb' }));
